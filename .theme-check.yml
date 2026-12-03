@@ -1,0 +1,5 @@
+# Theme Check config for the Shopify OS 2.0 landing kit under theme/
+# Docs: https://shopify.dev/docs/storefronts/themes/tools/theme-check
+extends: theme-check:recommended
+ignore:
+  - node_modules/**
