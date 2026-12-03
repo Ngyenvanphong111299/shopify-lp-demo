@@ -1,0 +1,14 @@
+{%- comment -%} "As featured in" row as tasteful text marks. Only list publications that actually featured the brand. {%- endcomment -%}
+<div class="press w">
+  {%- if section.settings.label != blank -%}<p>{{ section.settings.label | escape }}</p>{%- endif -%}
+  <ul>{%- for b in section.blocks -%}<li {{ b.shopify_attributes }}>{{ b.settings.name | escape }}</li>{%- endfor -%}</ul>
+</div>
+{% schema %}
+{
+  "name": "LP · Press marks",
+  "max_blocks": 6,
+  "settings": [ { "type": "text", "id": "label", "label": "Label", "default": "As featured in" } ],
+  "blocks": [ { "type": "mark", "name": "Publication", "settings": [ { "type": "text", "id": "name", "label": "Name", "default": "Publication" } ] } ],
+  "presets": [ { "name": "LP · Press marks", "blocks": [ { "type": "mark" }, { "type": "mark" }, { "type": "mark" }, { "type": "mark" } ] } ]
+}
+{% endschema %}

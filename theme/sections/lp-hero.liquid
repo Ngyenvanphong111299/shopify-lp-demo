@@ -1,0 +1,92 @@
+{%- comment -%}
+  Hero: product photo + offer + ad-angle headline.
+  Default copy comes from the section settings; each "Ad angle" block overrides headline / subheadline / offer chip
+  when the visitor arrives with ?angle=<key> or utm_content=<key>. See README "Message match".
+{%- endcomment -%}
+{%- assign p = section.settings.product -%}
+{%- unless p -%}{%- assign p = product -%}{%- endunless -%}
+{%- assign v = p.selected_or_first_available_variant -%}
+<div class="hero" id="hero" data-lp-hero data-section-id="{{ section.id }}">
+  <div class="hero-media frame">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 768, 960, 1200', sizes: '(min-width: 900px) 560px, 100vw', alt: section.settings.image.alt | default: p.title }}
+    {%- elsif p.featured_image -%}
+      {{ p.featured_image | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 768, 960, 1200', sizes: '(min-width: 900px) 560px, 100vw', alt: p.featured_image.alt | default: p.title }}
+    {%- else -%}
+      {{ 'product-1' | placeholder_svg_tag }}
+    {%- endif -%}
+  </div>
+  <div class="hero-copy">
+    {%- if section.settings.rating > 0 -%}
+      <div class="rate rise"><span class="stars" style="--n:{{ section.settings.rating }}" role="img" aria-label="{{ section.settings.rating }} out of 5 stars"></span><span>{{ section.settings.rating_text | escape }}</span></div>
+    {%- endif -%}
+    <h1 data-lp-h1>{{ section.settings.headline | escape }}</h1>
+    <p class="lede rise d1" data-lp-sub>{{ section.settings.subheadline | escape }}</p>
+    {%- if section.settings.offer_chip != blank -%}<span class="chip rise d2" data-lp-chip>{{ section.settings.offer_chip | escape }}</span>{%- endif -%}
+    <div class="rise d3">
+      <a class="btn" href="{{ section.settings.cta_link | default: '#offer' }}" data-lp-cta>{{ section.settings.cta_label | escape }} {% render 'icon', name: 'arrow' %}</a>
+      {%- if section.settings.microcopy != blank -%}<p class="micro">{{ section.settings.microcopy | escape }}</p>{%- endif -%}
+    </div>
+  </div>
+</div>
+
+{%- if p -%}
+<script type="application/json" data-lp-product>
+{
+  "item_id": {{ v.id | json }},
+  "item_name": {{ p.title | json }},
+  "price": {{ v.price | divided_by: 100.0 | json }},
+  "variant_id": {{ v.id | json }}
+}
+</script>
+{%- endif -%}
+
+<script type="application/json" data-lp-angles>
+{
+  {%- for b in section.blocks -%}
+  {{ b.settings.key | strip | downcase | json }}: {
+    "h": {{ b.settings.headline | json }},
+    "s": {{ b.settings.subheadline | json }},
+    "c": {{ b.settings.offer_chip | json }},
+    "b": {{ b.settings.preselect_bundle | json }}
+  }{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+}
+</script>
+
+{% schema %}
+{
+  "name": "LP · Hero",
+  "tag": "section",
+  "class": "lp-hero",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Leave empty on a product template to use the current product." },
+    { "type": "image_picker", "id": "image", "label": "Hero photo", "info": "Portrait or square product photo, 1200px wide or more. Falls back to the product's first image. WebP/AVIF is served automatically." },
+    { "type": "range", "id": "rating", "label": "Star rating", "min": 0, "max": 5, "step": 0.1, "default": 0, "info": "0 hides it. Only show a rating you can back up with real reviews." },
+    { "type": "text", "id": "rating_text", "label": "Rating text", "default": "4.8 from 1,200+ reviews" },
+    { "type": "text", "id": "headline", "label": "Default headline (ad angle)", "default": "Skin that looks rested, even on busy mornings." },
+    { "type": "textarea", "id": "subheadline", "label": "Default subheadline", "default": "A lightweight daily serum. One pump, thirty seconds, no sticky finish." },
+    { "type": "text", "id": "offer_chip", "label": "Offer chip", "default": "New-customer offer: save $8 on the 2-pack" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Choose your bundle" },
+    { "type": "text", "id": "cta_link", "label": "Button link", "default": "#offer", "info": "Anchor to the offer selector, or a URL." },
+    { "type": "text", "id": "microcopy", "label": "Microcopy under button", "default": "60-day easy returns · Free shipping over $50" }
+  ],
+  "blocks": [
+    {
+      "type": "angle",
+      "name": "Ad angle (message match)",
+      "settings": [
+        { "type": "text", "id": "key", "label": "Angle key", "info": "Matches ?angle=KEY or utm_content=KEY in the ad URL. Lowercase, no spaces.", "default": "angle-1" },
+        { "type": "text", "id": "headline", "label": "Headline", "default": "Headline that repeats the ad hook" },
+        { "type": "textarea", "id": "subheadline", "label": "Subheadline" },
+        { "type": "text", "id": "offer_chip", "label": "Offer chip" },
+        { "type": "select", "id": "preselect_bundle", "label": "Preselect bundle", "default": "", "options": [
+          { "value": "", "label": "Keep default" }, { "value": "1", "label": "Bundle 1" }, { "value": "2", "label": "Bundle 2" }, { "value": "3", "label": "Bundle 3" }
+        ] }
+      ]
+    }
+  ],
+  "presets": [ { "name": "LP · Hero", "blocks": [ { "type": "angle" } ] } ]
+}
+{% endschema %}

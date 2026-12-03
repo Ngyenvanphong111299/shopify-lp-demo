@@ -1,0 +1,32 @@
+{%- if section.settings.announcement != blank -%}<div class="bar">{{ section.settings.announcement | escape }}</div>{%- endif -%}
+<header class="hd">
+  <nav aria-label="Primary">
+    {%- for b in section.blocks -%}<a href="{{ b.settings.link | default: '#' }}" {{ b.shopify_attributes }}>{{ b.settings.label | escape }}</a>{%- endfor -%}
+  </nav>
+  <a class="logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+    {%- if section.settings.logo -%}{{ section.settings.logo | image_url: width: 280 | image_tag: loading: 'eager', width: 140, alt: shop.name }}{%- else -%}{{ shop.name | upcase | escape }}{%- endif -%}
+  </a>
+  <div class="hd-r">
+    {%- if section.settings.demo_label != blank -%}<span class="demo">{{ section.settings.demo_label | escape }}</span>{%- endif -%}
+    <a class="cart" href="{{ routes.cart_url }}" aria-label="Cart, {{ cart.item_count }} items">
+      {% render 'icon', name: 'bag' %}
+      <b data-lp-cart-count class="{% if cart.item_count > 0 %}on{% endif %}">{{ cart.item_count }}</b>
+    </a>
+  </div>
+</header>
+{% schema %}
+{
+  "name": "LP · Header",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "announcement", "label": "Announcement bar" },
+    { "type": "image_picker", "id": "logo", "label": "Logo (optional, falls back to the store name in a serif wordmark)" },
+    { "type": "text", "id": "demo_label", "label": "Small label (e.g. 'Portfolio demo')", "info": "Leave empty on a live store." }
+  ],
+  "blocks": [ { "type": "link", "name": "Nav link", "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "Reviews" },
+    { "type": "text", "id": "link", "label": "Link or #anchor", "default": "#reviews" }
+  ] } ],
+  "presets": [ { "name": "LP · Header", "blocks": [ { "type": "link" }, { "type": "link", "settings": { "label": "FAQ", "link": "#faq" } } ] } ]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+<footer>
+  <div class="w">
+    <a class="logo" href="{{ routes.root_url }}">{{ shop.name | upcase | escape }}</a>
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. {{ section.settings.note | escape }}</p>
+    {%- if settings.lp_debug and settings.lp_debug_notice -%}
+      <p>Tracking <b>debug mode</b> is on: view_item, add_to_cart and begin_checkout are logged to the browser console with an event_id for Meta CAPI de-duplication.</p>
+    {%- endif -%}
+  </div>
+</footer>
+{% schema %}
+{ "name": "LP · Footer", "settings": [ { "type": "textarea", "id": "note", "label": "Footer note", "info": "Legal line, disclaimers, etc." } ] }
+{% endschema %}

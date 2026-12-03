@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.lp_bg | default: '#f5eee3' }}">
+  <title>{{ page_title }}{% if current_page != 1 %} · {{ 'general.page' | t: page: current_page }}{% endif %}</title>
+  <meta name="description" content="{{ page_description | escape }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- comment -%} Self-hosted variable fonts (Fraunces display + Figtree text, SIL OFL), preloaded, font-display: swap. {%- endcomment -%}
+  {{ 'fraunces-latin-wght-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  {{ 'figtree-latin-wght-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+  <style>
+    @font-face{font-family:"Fraunces";src:url({{ 'fraunces-latin-wght-normal.woff2' | asset_url }}) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+    @font-face{font-family:"Figtree";src:url({{ 'figtree-latin-wght-normal.woff2' | asset_url }}) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+    :root{
+      --bg:{{ settings.lp_bg | default: '#f5eee3' }};
+      --ink:{{ settings.lp_ink | default: '#2a2a20' }};
+      --acc:{{ settings.lp_accent | default: '#9c4a2b' }};
+      --accd:{{ settings.lp_accent | default: '#9c4a2b' | color_darken: 10 }};
+      --sf:{{ settings.lp_bg | default: '#f5eee3' | color_lighten: 3 }};
+      --sand:{{ settings.lp_bg | default: '#f5eee3' | color_darken: 5 }};
+      --line:{{ settings.lp_bg | default: '#f5eee3' | color_darken: 12 }}
+    }
+  </style>
+  {{ 'lp.css' | asset_url | stylesheet_tag }}
+  {%- comment -%} Tracking goes in <head> so the dataLayer / fbq stubs exist before any section script runs. {%- endcomment -%}
+  {% render 'tracking' %}
+  {{ content_for_header }}
+</head>
+<body>
+  {% sections 'header-group' %}
+  <main id="MainContent">{{ content_for_layout }}</main>
+  {% sections 'footer-group' %}
+  <script src="{{ 'lp.js' | asset_url }}" defer></script>
+</body>
+</html>

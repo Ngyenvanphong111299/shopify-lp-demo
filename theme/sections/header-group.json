@@ -1,0 +1,44 @@
+{
+  "name": "Header",
+  "type": "header",
+  "sections": {
+    "lp_header": {
+      "type": "lp-header",
+      "settings": {
+        "announcement": "Free US shipping over $50 \u00b7 60-day easy returns",
+        "demo_label": ""
+      },
+      "blocks": {
+        "l1": {
+          "type": "link",
+          "settings": {
+            "label": "Why Dewlight",
+            "link": "#why"
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "label": "Reviews",
+            "link": "#reviews"
+          }
+        },
+        "l3": {
+          "type": "link",
+          "settings": {
+            "label": "FAQ",
+            "link": "#faq"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3"
+      ]
+    }
+  },
+  "order": [
+    "lp_header"
+  ]
+}

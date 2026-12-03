@@ -1,0 +1,24 @@
+<div class="trust">
+  <ul>
+    {%- for b in section.blocks -%}<li {{ b.shopify_attributes }}>{% render 'icon', name: b.settings.icon %}{{ b.settings.text | escape }}</li>{%- endfor -%}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "LP · Trust bar",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [ { "type": "item", "name": "Trust item", "settings": [
+    { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [
+      { "value": "truck", "label": "Shipping" }, { "value": "return", "label": "Returns" }, { "value": "drop", "label": "Drop" }, { "value": "heart", "label": "Heart" }, { "value": "shield", "label": "Shield" }
+    ] },
+    { "type": "text", "id": "text", "label": "Text", "default": "Free shipping over $50" }
+  ] } ],
+  "presets": [ { "name": "LP · Trust bar", "blocks": [
+    { "type": "item", "settings": { "icon": "truck", "text": "Free US shipping over $50" } },
+    { "type": "item", "settings": { "icon": "return", "text": "60-day easy returns" } },
+    { "type": "item", "settings": { "icon": "drop", "text": "Fragrance-free formula" } },
+    { "type": "item", "settings": { "icon": "heart", "text": "Cruelty-free" } }
+  ] } ]
+}
+{% endschema %}

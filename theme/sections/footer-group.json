@@ -1,0 +1,8 @@
+{
+  "name": "Footer",
+  "type": "footer",
+  "sections": {
+    "lp_footer": { "type": "lp-footer", "settings": { "note": "" } }
+  },
+  "order": ["lp_footer"]
+}

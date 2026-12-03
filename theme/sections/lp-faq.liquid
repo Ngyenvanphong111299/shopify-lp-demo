@@ -1,0 +1,46 @@
+<section class="sec" id="faq">
+  <div class="w split">
+    <div class="frame{% if section.settings.crop_left %} pl{% endif %}">
+      {%- if section.settings.image -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 768, 1000, 1200', sizes: '(min-width: 900px) 520px, 92vw', alt: section.settings.image.alt | default: section.settings.heading }}
+      {%- else -%}
+        {{ 'lifestyle-2' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="h2">{{ section.settings.heading | escape }}</h2>
+      <div class="faq">
+        {%- for b in section.blocks -%}
+          <details {{ b.shopify_attributes }}><summary>{{ b.settings.question | escape }}</summary><div>{{ b.settings.answer }}</div></details>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+  {%- for b in section.blocks -%}
+  { "@type": "Question", "name": {{ b.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ b.settings.answer | strip_html | json }} } }{%- unless forloop.last -%},{%- endunless -%}
+  {%- endfor -%}
+] }
+</script>
+{%- endif -%}
+{% schema %}
+{
+  "name": "LP · FAQ",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo (lazy loaded)" },
+    { "type": "checkbox", "id": "crop_left", "label": "Crop photo towards the left edge", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Good to know" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions, answered." }
+  ],
+  "blocks": [ { "type": "faq", "name": "Question", "settings": [
+    { "type": "text", "id": "question", "label": "Question", "default": "Question?" },
+    { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer.</p>" }
+  ] } ],
+  "presets": [ { "name": "LP · FAQ", "blocks": [ { "type": "faq" }, { "type": "faq" }, { "type": "faq" } ] } ]
+}
+{% endschema %}

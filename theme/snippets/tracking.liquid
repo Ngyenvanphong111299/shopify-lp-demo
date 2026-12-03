@@ -1,0 +1,75 @@
+{%- comment -%}
+  tracking.liquid — GA4 + Meta Pixel with shared event_id (for Conversions API de-duplication)
+  + UTM capture that is written to cart attributes (visible on the order as "additional details").
+
+  Exposes window.LPTrack:
+    LPTrack.track(eventName, { item_id, item_name, price, quantity, variant_id })  -> returns event_id
+        eventName: view_item | add_to_cart | begin_checkout
+    LPTrack.utm()                    -> captured UTM / click-id object
+    LPTrack.cartAttributes(eventId)  -> object for POST /cart/update.js { attributes }
+    LPTrack.angle                    -> message-match key (?angle= or utm_content)
+  Debug mode (theme setting) logs everything to the console.
+{%- endcomment -%}
+{%- assign pixel_id = settings.lp_meta_pixel_id | strip -%}
+{%- assign ga4_id = settings.lp_ga4_id | strip -%}
+<script>
+(function(){
+  var CFG = {
+    debug: {{ settings.lp_debug | default: true | json }},
+    pixel: {{ pixel_id | json }},
+    ga4: {{ ga4_id | json }},
+    currency: {{ cart.currency.iso_code | default: settings.lp_currency_fallback | default: 'USD' | json }}
+  };
+  var P = new URLSearchParams(location.search);
+  var KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_term','fbclid','gclid','ttclid'];
+  var utm = {}, fresh = false;
+  KEYS.forEach(function(k){ if (P.get(k)) { utm[k] = P.get(k); fresh = true; } });
+  try {
+    if (fresh) localStorage.setItem('lp_utm', JSON.stringify(utm));      /* last paid touch wins */
+    else utm = JSON.parse(localStorage.getItem('lp_utm') || '{}');
+  } catch(e) {}
+  var angle = (P.get('angle') || P.get('utm_content') || 'default').toLowerCase();
+
+  window.dataLayer = window.dataLayer || [];
+  {%- if ga4_id != blank %}
+  window.gtag = window.gtag || function(){ dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', CFG.ga4, { send_page_view: true });
+  var g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(CFG.ga4); document.head.appendChild(g);
+  {%- endif %}
+  {%- if pixel_id != blank %}
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CFG.pixel); fbq('track', 'PageView');
+  {%- endif %}
+
+  var META = { view_item: 'ViewContent', add_to_cart: 'AddToCart', begin_checkout: 'InitiateCheckout' };
+  function uid(){ return 'ev_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10); }
+  function cookie(n){ var m = document.cookie.match('(?:^|; )' + n + '=([^;]*)'); return m ? decodeURIComponent(m[1]) : ''; }
+
+  function track(name, d){
+    d = d || {};
+    var q = d.quantity || 1, total = +((d.price || 0) * q).toFixed(2), eid = uid();
+    var items = [{ item_id: String(d.item_id || ''), item_name: d.item_name || '', price: +(d.price || 0), quantity: q, item_variant: d.variant_id ? String(d.variant_id) : undefined }];
+    dataLayer.push({ event: name, event_id: eid, ecommerce: { currency: CFG.currency, value: total, items: items } });
+    if (window.gtag && CFG.ga4) gtag('event', name, { currency: CFG.currency, value: total, items: items, event_id: eid });
+    if (window.fbq && CFG.pixel && META[name]) {
+      /* eventID must equal the event_id your server-side (CAPI) call sends for the same action */
+      fbq('track', META[name], { content_ids: [String(d.item_id || '')], content_type: 'product', value: total, currency: CFG.currency, num_items: q }, { eventID: eid });
+    }
+    if (CFG.debug) console.log('[LP track] ' + name, { event_id: eid, meta_event: META[name], value: total, quantity: q, utm: utm, angle: angle });
+    return eid;
+  }
+
+  function cartAttributes(eventId){
+    var a = { landing_angle: angle, landing_path: location.pathname };
+    for (var k in utm) a[k] = utm[k];
+    if (eventId) a.begin_checkout_event_id = eventId;
+    var fbp = cookie('_fbp'), fbc = cookie('_fbc');
+    if (fbp) a._fbp = fbp;
+    if (!fbc && utm.fbclid) fbc = 'fb.1.' + Date.now() + '.' + utm.fbclid;
+    if (fbc) a._fbc = fbc;
+    return a;
+  }
+
+  window.LPTrack = { track: track, utm: function(){ return utm; }, cartAttributes: cartAttributes, angle: angle, debug: CFG.debug, currency: CFG.currency };
+})();
+</script>

@@ -1,0 +1,98 @@
+{%- comment -%}
+  Bundle / offer selector + add-to-cart. Each bundle block = quantity + display discount.
+  The price shown is a DISPLAY price. To make checkout match, create a matching automatic discount
+  (Buy X get Y% off) or put a discount code on the block (applied via /discount/CODE).
+{%- endcomment -%}
+{%- assign p = section.settings.product -%}
+{%- unless p -%}{%- assign p = product -%}{%- endunless -%}
+<section class="sec alt bundle" id="offer" data-lp-offer data-redirect="{{ section.settings.after_add }}" data-replace-cart="{{ section.settings.replace_cart }}" data-currency="{{ cart.currency.iso_code | default: shop.currency }}">
+  <div class="w split">
+    <div class="frame">
+      {%- if section.settings.image -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 768, 1000, 1200', sizes: '(min-width: 900px) 520px, 92vw', alt: section.settings.image.alt | default: p.title }}
+      {%- elsif p.images.size > 1 -%}
+        {{ p.images[1] | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 768, 1000, 1200', sizes: '(min-width: 900px) 520px, 92vw', alt: p.title }}
+      {%- else -%}
+        {{ 'product-2' | placeholder_svg_tag }}
+      {%- endif -%}
+    </div>
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="h2" id="lp-offer-h">{{ section.settings.heading | escape }}</h2>
+      {%- if p == blank -%}
+        <p class="note">Select a product in this section (or use it on a product template).</p>
+      {%- else -%}
+        <form id="lp-offer-form" onsubmit="return false" aria-labelledby="lp-offer-h">
+          {%- if p.has_only_default_variant == false -%}
+            <label class="note" for="lp-variant" style="text-align:left;margin-top:22px">{{ section.settings.variant_label | escape }}</label>
+            <select id="lp-variant" data-lp-variant style="width:100%;min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font:inherit;margin-top:6px">
+              {%- for variant in p.variants -%}
+                <option value="{{ variant.id }}" data-price="{{ variant.price }}" {% if variant == p.selected_or_first_available_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>{{ variant.title | escape }}{% unless variant.available %} (sold out){% endunless %}</option>
+              {%- endfor -%}
+            </select>
+          {%- else -%}
+            <input type="hidden" data-lp-variant value="{{ p.selected_or_first_available_variant.id }}" data-price="{{ p.selected_or_first_available_variant.price }}">
+          {%- endif -%}
+
+          {%- assign unit = p.selected_or_first_available_variant.price -%}
+          <div class="opts" role="radiogroup" aria-label="Bundle size">
+            {%- for b in section.blocks -%}
+              {%- assign qty = b.settings.quantity -%}
+              {%- assign full = unit | times: qty -%}
+              {%- assign pct = b.settings.discount_percent -%}
+              {%- assign off = full | times: pct | divided_by: 100 -%}
+              {%- assign now = full | minus: off -%}
+              {%- assign each = now | divided_by: qty -%}
+              <label class="opt" {{ b.shopify_attributes }}>
+                {%- if b.settings.badge != blank -%}<span class="badge{% if forloop.last and section.blocks.size > 2 %} alt2{% endif %}">{{ b.settings.badge | escape }}</span>{%- endif -%}
+                <input type="radio" name="bundle" value="{{ forloop.index }}" data-qty="{{ qty }}" data-pct="{{ pct }}" data-code="{{ b.settings.discount_code | strip | escape }}" {% if b.settings.default %}checked{% endif %}>
+                <span><b>{{ b.settings.label | escape }}</b><span class="d">{{ b.settings.description | escape }}</span></span>
+                <span class="pr" data-lp-price>{{ now | money_without_trailing_zeros }}{%- if pct > 0 -%}<s>{{ full | money_without_trailing_zeros }}</s>{%- endif -%}{%- if qty > 1 -%}<small>{{ each | money_without_trailing_zeros }} each</small>{%- endif -%}</span>
+              </label>
+            {%- endfor -%}
+          </div>
+
+          <button class="btn" id="lp-atc" type="button" data-lp-atc {% unless p.available %}disabled{% endunless %}>
+            <span data-lp-atc-label>{{ section.settings.button_label | escape }}</span> · <span data-lp-total>{{ unit | money_without_trailing_zeros }}</span> {% render 'icon', name: 'arrow' %}
+          </button>
+          {%- if section.settings.microcopy != blank -%}<p class="micro secure">{% render 'icon', name: 'lock' %}{{ section.settings.microcopy | escape }}</p>{%- endif -%}
+          <p class="msg" role="status" data-lp-msg hidden></p>
+        </form>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "LP · Offer selector",
+  "tag": "div",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Leave empty on a product template." },
+    { "type": "image_picker", "id": "image", "label": "Bundle photo", "info": "Falls back to the product's second image." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Choose your set" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pick your bundle." },
+    { "type": "text", "id": "variant_label", "label": "Variant label", "default": "Option" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" },
+    { "type": "select", "id": "after_add", "label": "After add to cart", "default": "checkout", "options": [
+      { "value": "checkout", "label": "Go straight to checkout" }, { "value": "cart", "label": "Go to cart" }, { "value": "stay", "label": "Stay on page (toast)" }
+    ] },
+    { "type": "checkbox", "id": "replace_cart", "label": "Replace cart contents (avoid stacking bundles)", "default": true },
+    { "type": "text", "id": "microcopy", "label": "Microcopy", "default": "Secure checkout · 60-day easy returns" }
+  ],
+  "blocks": [ { "type": "bundle", "name": "Bundle", "settings": [
+    { "type": "text", "id": "label", "label": "Label", "default": "2 bottles" },
+    { "type": "text", "id": "description", "label": "Description", "default": "Save 10% · free shipping" },
+    { "type": "range", "id": "quantity", "label": "Quantity", "min": 1, "max": 12, "step": 1, "default": 2 },
+    { "type": "range", "id": "discount_percent", "label": "Display discount %", "min": 0, "max": 50, "step": 1, "default": 10, "info": "Display only. Match it with an automatic discount or the code below." },
+    { "type": "text", "id": "discount_code", "label": "Discount code (optional)", "info": "Applied through /discount/CODE when sending to checkout." },
+    { "type": "text", "id": "badge", "label": "Badge", "default": "Most popular" },
+    { "type": "checkbox", "id": "default", "label": "Preselected", "default": false }
+  ] } ],
+  "presets": [ { "name": "LP · Offer selector", "blocks": [
+    { "type": "bundle", "settings": { "label": "1 bottle", "description": "30 ml · about a month", "quantity": 1, "discount_percent": 0, "badge": "" } },
+    { "type": "bundle", "settings": { "label": "2 bottles", "description": "Save 10% · free shipping", "quantity": 2, "discount_percent": 10, "badge": "Most popular", "default": true } },
+    { "type": "bundle", "settings": { "label": "3 bottles", "description": "Save 18% · free shipping", "quantity": 3, "discount_percent": 18, "badge": "Best value" } }
+  ] } ]
+}
+{% endschema %}

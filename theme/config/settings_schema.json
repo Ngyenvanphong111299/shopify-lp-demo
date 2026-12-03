@@ -1,0 +1,22 @@
+[
+  { "name": "theme_info", "theme_name": "LP Starter (demo)", "theme_version": "1.0.0", "theme_author": "Phong N.", "theme_documentation_url": "https://github.com/", "theme_support_url": "https://github.com/" },
+  {
+    "name": "Landing page style",
+    "settings": [
+      { "type": "color", "id": "lp_accent", "label": "Button / accent color", "default": "#9c4a2b" },
+      { "type": "color", "id": "lp_ink", "label": "Text / dark color", "default": "#2a2a20" },
+      { "type": "color", "id": "lp_bg", "label": "Page background", "default": "#f5eee3" }
+    ]
+  },
+  {
+    "name": "Tracking",
+    "settings": [
+      { "type": "paragraph", "content": "Leave IDs empty if Shopify's Facebook & Instagram / Google & YouTube sales channels already install the same pixel, otherwise events fire twice." },
+      { "type": "text", "id": "lp_meta_pixel_id", "label": "Meta Pixel ID" },
+      { "type": "text", "id": "lp_ga4_id", "label": "GA4 Measurement ID", "info": "Format G-XXXXXXXXXX" },
+      { "type": "text", "id": "lp_currency_fallback", "label": "Fallback currency (ISO)", "default": "USD" },
+      { "type": "checkbox", "id": "lp_debug", "label": "Debug mode (log every event to the console)", "default": true, "info": "Turn off before launching the campaign." },
+      { "type": "checkbox", "id": "lp_debug_notice", "label": "Show debug notice in footer", "default": false }
+    ]
+  }
+]

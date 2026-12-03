@@ -1,0 +1,412 @@
+{
+  "sections": {
+    "hero": {
+      "type": "lp-hero",
+      "blocks": {
+        "angle_1": {
+          "type": "angle",
+          "settings": {
+            "key": "tired",
+            "headline": "Wake up your skin's glow in thirty seconds.",
+            "subheadline": "One lightweight pump of Dewlight after cleansing, then on with your day. No ten-step routine.",
+            "offer_chip": "Morning-routine offer: save $8 on the 2-pack",
+            "preselect_bundle": ""
+          }
+        },
+        "angle_2": {
+          "type": "angle",
+          "settings": {
+            "key": "sensitive",
+            "headline": "A gentle daily serum for skin that likes it simple.",
+            "subheadline": "Fragrance-free, water-based and light on skin. Patch test first if your skin is reactive.",
+            "offer_chip": "Try it risk-free: 60-day easy returns",
+            "preselect_bundle": ""
+          }
+        },
+        "angle_3": {
+          "type": "angle",
+          "settings": {
+            "key": "value",
+            "headline": "Stock up and save on your daily serum.",
+            "subheadline": "The same lightweight formula at the lowest price per bottle. Free shipping on every bundle.",
+            "offer_chip": "Best value: save on the 3-pack",
+            "preselect_bundle": "3"
+          }
+        }
+      },
+      "block_order": [
+        "angle_1",
+        "angle_2",
+        "angle_3"
+      ],
+      "settings": {
+        "rating": 0,
+        "rating_text": "4.8 from 1,200+ reviews",
+        "headline": "Skin that looks rested, even on busy mornings.",
+        "subheadline": "Dewlight is a lightweight daily serum with hyaluronic acid, citrus and green tea. One pump, thirty seconds, no sticky finish.",
+        "offer_chip": "New-customer offer: save $8 on the 2-pack",
+        "cta_label": "Choose your bundle",
+        "cta_link": "#offer",
+        "microcopy": "60-day easy returns · Fragrance-free · Free shipping over $50"
+      }
+    },
+    "trust": {
+      "type": "lp-trust-bar",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "text": "Free US shipping over $50"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "text": "60-day easy returns"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "drop",
+            "text": "Fragrance-free formula"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "icon": "heart",
+            "text": "Cruelty-free"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4"
+      ],
+      "settings": {}
+    },
+    "press": {
+      "type": "lp-press",
+      "blocks": {
+        "mark_1": {
+          "type": "mark",
+          "settings": {
+            "name": "The Daily Dew"
+          }
+        },
+        "mark_2": {
+          "type": "mark",
+          "settings": {
+            "name": "Slow Beauty Review"
+          }
+        },
+        "mark_3": {
+          "type": "mark",
+          "settings": {
+            "name": "Form & Fibre"
+          }
+        },
+        "mark_4": {
+          "type": "mark",
+          "settings": {
+            "name": "Ritual Weekly"
+          }
+        }
+      },
+      "block_order": [
+        "mark_1",
+        "mark_2",
+        "mark_3",
+        "mark_4"
+      ],
+      "settings": {
+        "label": "As featured in · REPLACE with real press only"
+      }
+    },
+    "benefits": {
+      "type": "lp-benefits",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Weightless hydration",
+            "text": "A water-based serum that sinks in fast and layers under moisturizer and SPF."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "One step, thirty seconds",
+            "text": "One pump after cleansing. No multi-step regimen to remember."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Made for every morning",
+            "text": "Fragrance-free and comfortable under makeup, so you can use it daily."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "anchor": "why",
+        "eyebrow": "Why Dewlight",
+        "heading": "Three small reasons it stays in your routine.",
+        "image_right": false,
+        "alt_background": false
+      }
+    },
+    "ingredients": {
+      "type": "lp-benefits",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "Hyaluronic acid",
+            "text": "Holds water at the surface so skin looks plump and smooth."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Citrus extract",
+            "text": "A light, bright note in the texture, with no added fragrance."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Green tea leaf",
+            "text": "A calming plant extract that suits sensitive-feeling skin."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Three ingredients, each with a job.",
+        "image_right": true,
+        "alt_background": true
+      }
+    },
+    "comparison": {
+      "type": "lp-comparison",
+      "blocks": {
+        "row_1": {
+          "type": "row",
+          "settings": {
+            "feature": "Steps per day",
+            "us": "1",
+            "them": "3 or more"
+          }
+        },
+        "row_2": {
+          "type": "row",
+          "settings": {
+            "feature": "Fragrance-free",
+            "us": "Yes",
+            "them": "Often not"
+          }
+        },
+        "row_3": {
+          "type": "row",
+          "settings": {
+            "feature": "Sticky finish",
+            "us": "None",
+            "them": "Common"
+          }
+        },
+        "row_4": {
+          "type": "row",
+          "settings": {
+            "feature": "Return window",
+            "us": "60 days",
+            "them": "Varies"
+          }
+        }
+      },
+      "block_order": [
+        "row_1",
+        "row_2",
+        "row_3",
+        "row_4"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "How Dewlight compares.",
+        "us_label": "Dewlight",
+        "them_label": "Typical serum",
+        "footnote": "Replace with factual, substantiated comparisons."
+      }
+    },
+    "reviews": {
+      "type": "lp-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Finally a serum I use daily",
+            "quote": "Takes thirty seconds and never feels heavy. It's the only step I've kept in my morning routine.",
+            "author": "Noor A.",
+            "tag": "Sample review: replace"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "stars": 5,
+            "title": "Layers well under SPF",
+            "quote": "My skin is picky and this didn't bother it. Sits nicely under moisturizer and sunscreen.",
+            "author": "Tomás G.",
+            "tag": "Sample review: replace"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "stars": 4,
+            "title": "Bought the 3-pack, no regrets",
+            "quote": "Love the texture and the dropper. I ordered the bigger set so I never run out.",
+            "author": "Linh P.",
+            "tag": "Sample review: replace"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3"
+      ],
+      "settings": {
+        "eyebrow": "Sample reviews",
+        "heading": "Loved in everyday routines.",
+        "score": 0,
+        "score_note": "Sample data: replace with real reviews"
+      }
+    },
+    "offer": {
+      "type": "lp-offer-selector",
+      "blocks": {
+        "bundle_1": {
+          "type": "bundle",
+          "settings": {
+            "label": "1 bottle",
+            "description": "30 ml · about a month",
+            "quantity": 1,
+            "discount_percent": 0,
+            "discount_code": "",
+            "badge": "",
+            "default": false
+          }
+        },
+        "bundle_2": {
+          "type": "bundle",
+          "settings": {
+            "label": "2 bottles",
+            "description": "Save 10% · free shipping",
+            "quantity": 2,
+            "discount_percent": 10,
+            "discount_code": "",
+            "badge": "Most popular",
+            "default": true
+          }
+        },
+        "bundle_3": {
+          "type": "bundle",
+          "settings": {
+            "label": "3 bottles",
+            "description": "Save 18% · free shipping",
+            "quantity": 3,
+            "discount_percent": 18,
+            "discount_code": "",
+            "badge": "Best value",
+            "default": false
+          }
+        }
+      },
+      "block_order": [
+        "bundle_1",
+        "bundle_2",
+        "bundle_3"
+      ],
+      "settings": {
+        "eyebrow": "Choose your set",
+        "heading": "Pick your bundle.",
+        "variant_label": "Option",
+        "button_label": "Add to cart",
+        "after_add": "checkout",
+        "replace_cart": true,
+        "microcopy": "Secure checkout · 60-day easy returns"
+      }
+    },
+    "faq": {
+      "type": "lp-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "How do I use it?",
+            "answer": "<p>After cleansing, press 1–2 pumps into face and neck, then moisturizer. Add SPF in the morning.</p>"
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "Is it fragrance-free?",
+            "answer": "<p>Yes. The formula has no added fragrance.</p>"
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "What if it isn't for me?",
+            "answer": "<p>Return it within 60 days for a refund.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3"
+      ],
+      "settings": {
+        "eyebrow": "",
+        "heading": "Questions, answered.",
+        "crop_left": true
+      }
+    },
+    "sticky": {
+      "type": "lp-sticky-atc",
+      "settings": {
+        "button_label": "Add to cart"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "trust",
+    "press",
+    "benefits",
+    "ingredients",
+    "comparison",
+    "reviews",
+    "offer",
+    "faq",
+    "sticky"
+  ]
+}

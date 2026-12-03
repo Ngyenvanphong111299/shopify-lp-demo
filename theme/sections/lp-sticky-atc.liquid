@@ -1,0 +1,19 @@
+{%- comment -%} Sticky mobile add-to-cart. Appears once the hero scrolls out of view; hidden on desktop by CSS. Mirrors the bundle chosen in the offer selector. {%- endcomment -%}
+{%- assign p = section.settings.product -%}
+{%- unless p -%}{%- assign p = product -%}{%- endunless -%}
+<div class="sticky" id="lp-sticky" data-lp-sticky aria-hidden="true">
+  {%- if p.featured_image -%}<span class="th">{{ p.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', width: 48, height: 48, alt: '' }}</span>{%- endif -%}
+  <div class="t"><b data-lp-sticky-name>{{ p.title | escape }}</b><span data-lp-sticky-price>{{ p.selected_or_first_available_variant.price | money_without_trailing_zeros }}</span></div>
+  <button class="btn" type="button" data-lp-atc-sticky tabindex="-1">{{ section.settings.button_label | escape }}</button>
+</div>
+<div class="toast" data-lp-toast role="status"><span>Added to cart</span><a href="{{ routes.cart_url }}">View cart</a></div>
+{% schema %}
+{
+  "name": "LP · Sticky add-to-cart",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Leave empty on a product template." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add to cart" }
+  ],
+  "presets": [ { "name": "LP · Sticky add-to-cart" } ]
+}
+{% endschema %}
