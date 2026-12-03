@@ -1,0 +1,22 @@
+{
+  "name": "shopify-lp-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Shopify OS 2.0 paid-traffic landing page kit (fictional Veyra Dewlight demo) by Phong Nguyen.",
+  "license": "MIT",
+  "author": "Phong Nguyen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ngyenvanphong111299/shopify-lp-demo.git"
+  },
+  "scripts": {
+    "theme-check": "node scripts/theme-check.cjs",
+    "build:preview": "python3 shared/build_preview.py"
+  },
+  "devDependencies": {
+    "@shopify/theme-check-node": "^4.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,114 +1,222 @@
-# Shopify OS 2.0 landing page demo
+# Veyra Dewlight — Shopify OS 2.0 paid-traffic landing page
 
-**Demo by Phong N.** — a portfolio sample for a Shopify landing-page role.
+**Message-matched Shopify landing kit for paid social:** Online Store 2.0 sections, `?angle=` hero variants, GA4 + Meta Pixel with shared `event_id`, and a static preview you can ship without a store.
 
-[Live preview](https://shopify-lp-demo-phong-nguyens-projects.vercel.app) · Online Store 2.0 sections · message-match by ad angle · GA4 + Meta Pixel with a shared `event_id` · UTM capture into cart attributes
+**Author:** Phong Nguyen · Next.js / Shopify / e-commerce freelancer  
+**Live demo:** [shopify-lp-demo-phong-nguyens-projects.vercel.app](https://shopify-lp-demo-phong-nguyens-projects.vercel.app)  
+**Angle variants:** [`?angle=tired`](https://shopify-lp-demo-phong-nguyens-projects.vercel.app/?angle=tired) · [`?angle=sensitive`](https://shopify-lp-demo-phong-nguyens-projects.vercel.app/?angle=sensitive) · [`?angle=value`](https://shopify-lp-demo-phong-nguyens-projects.vercel.app/?angle=value)
 
-> **This is a fictional demo.** Everything here is fictional: the brand (Veyra), the product (Dewlight Daily Serum), prices, reviews, and copy are invented. No client work or real results are shown.
+> **Fictional brand.** Veyra, Dewlight Daily Serum, prices, reviews, and copy are invented for portfolio use. Photos are AI-generated. **This kit has not been tested on a real Shopify store** — cart AJAX and Liquid rendering still need a development store for end-to-end verification.
 
-```
-preview/        static page (inline critical CSS, self-hosted fonts, WebP photos) deployed to Vercel
-theme/          Shopify theme files (layout, config, sections, snippets, templates, assets)
-shared/         lp.css (single source for preview + theme), index.template.html, build_preview.py
-src-img/        original photos (AI-generated, fictional product); preview/img has the optimized WebP
-reports/        Lighthouse mobile reports (JSON + HTML)
-screenshots-v2/ desktop + mobile screenshots of the live preview
-```
+| Desktop (above the fold) | Mobile (above the fold) |
+| --- | --- |
+| ![Desktop fold](screenshots-v2/desktop-fold.png) | ![Mobile fold](screenshots-v2/mobile-fold.png) |
 
-**Design (v2).** Warm cream/clay palette, Fraunces (serif display) + Figtree (text), both self-hosted variable fonts (SIL OFL) with `font-display: swap` and preload. Layout, one-system rules (one button, one card style, one radius scale), real photography instead of drawn art, hover micro-interactions (button step/press, 2px card lift, 1.03 photo zoom, drawn underlines) and a once-on-load hero entrance follow the open-source *taste-skill* guidance. Run `python3 shared/build_preview.py` after editing `shared/lp.css` or `shared/index.template.html`, and copy `shared/lp.css` to `theme/assets/lp.css`.
+Full-page captures: [desktop](screenshots-v2/desktop-full.png) · [mobile](screenshots-v2/mobile-full.png)
 
-**Photos.** The 8 photos in `preview/img` were generated for this fictional brand (no real product, person, or client). Replace them with real photography on a live store.
+---
 
-## 1. Install in a dev store
+## The problem
 
-You need a free dev store: <https://partners.shopify.com> → Stores → Add store → Development store.
+Paid Meta / Google traffic often lands on a generic product page. The ad promised one benefit; the page showed another. That mismatch burns click spend: bounce before the offer, weak add-to-cart, and attribution that cannot tell which creative actually drove revenue.
 
-**Option A — as its own theme (quickest)**
-```bash
-npm i -g @shopify/cli
-cd theme
-shopify theme dev --store YOUR-STORE.myshopify.com     # live preview with hot reload
-# or: shopify theme push --unpublished --store YOUR-STORE.myshopify.com
-```
-Or zip the `theme/` folder and upload it in Online Store → Themes → Add theme → Upload zip.
+Stores need a **dedicated landing template** that:
 
-**Option B — add the landing kit to an existing theme (e.g. Dawn)**
-Copy these into the theme (Dawn already has `layout/theme.liquid`; add the lines shown in step 4 to it):
-`sections/lp-*.liquid`, `sections/header-group.json` (skip if you keep your header), `snippets/tracking.liquid`, `assets/lp.css`, `assets/lp.js`, `templates/product.landing.json`, `templates/page.landing-serum.json`, and the "Tracking" + "Landing page style" groups from `config/settings_schema.json`.
+1. Matches the ad’s message in the first viewport (`?angle=` / `utm_content`).
+2. Guides one path to a bundle offer and checkout.
+3. Fires clean GA4 + Meta events with a shared `event_id` for Conversions API de-duplication.
+4. Stays editable in the Shopify theme editor (OS 2.0 sections + schema).
 
-**Steps**
-1. Create a product (e.g. handle `dewlight-daily-serum`) with an image and price.
-2. Products → your product → Theme template → **product.landing** → Save.
-3. Customize theme → open that template: every block is editable (headline, offer chip, bundles, FAQ…).
-4. For Option B add to `<head>`: `{% render 'tracking' %}`, `{{ 'lp.css' | asset_url | stylesheet_tag }}`, and before `</body>`: `<script src="{{ 'lp.js' | asset_url }}" defer></script>`.
-5. Theme settings → **Tracking**: paste your Meta Pixel ID and GA4 ID (leave empty while testing: debug mode only logs to the console). Keep **Debug mode** on until launch.
-6. Online Store → Pages → create a page with template `page.landing-serum` if you prefer a page over a product URL (it uses a product picked in the sections).
+---
 
-## 2. Sections (all have `{% schema %}` settings, blocks, and presets)
+## What was built
 
-| File | What it does |
-|---|---|
-| `lp-hero` | Hero image, default headline (ad angle), subheadline, offer chip, CTA. **"Ad angle" blocks** = message-match variants |
-| `lp-trust-bar` | Four trust items with line icons (blocks) |
-| `lp-press` | "As featured in" text marks (only list real press) |
-| `lp-benefits` | Split section: photo + numbered points (used for benefits and ingredients; photo side and tinted band are settings) |
-| `lp-comparison` | Us-vs-typical table (rows are blocks) |
-| `lp-reviews` | Review cards with customer photo, partial-star rating, tag line, optional average-score summary |
-| `lp-offer-selector` | Bundle photo + radio cards (qty, display discount, per-bottle price, "Most popular" badge, optional discount code), variant select, add-to-cart, then checkout/cart/stay |
-| `lp-faq` | Photo + `<details>` accordion + FAQPage JSON-LD |
-| `lp-sticky-atc` | Sticky add-to-cart on mobile after the hero scrolls away |
-| `lp-header` / `header-group.json` | Announcement bar, nav links, serif wordmark, live cart count |
-| `lp-footer` / `footer-group.json` | Footer |
+A self-contained Shopify Online Store 2.0 theme kit plus a static HTML preview of the same design system.
 
-Templates: `product.landing.json` (primary) and `page.landing-serum.json` (page version, product chosen in section settings). `product.json` is a copy so the theme works standalone.
+### Sections
 
-## 3. Message match (ad angle → landing page)
+| Section | Role |
+| --- | --- |
+| `lp-header` (+ `header-group.json`) | Announcement bar, nav, serif wordmark, live cart count |
+| `lp-hero` | Hero image, default headline, CTA; **Ad angle** blocks for message match |
+| `lp-trust-bar` | Four trust items with line icons |
+| `lp-press` | “As featured in” text marks |
+| `lp-benefits` | Split photo + numbered points (benefits / ingredients) |
+| `lp-comparison` | Us-vs-typical table (rows as blocks) |
+| `lp-reviews` | Review cards, partial-star rating, optional average summary |
+| `lp-offer-selector` | Bundle radios, variant select, add-to-cart, redirect mode |
+| `lp-faq` | Accordion + FAQPage JSON-LD |
+| `lp-sticky-atc` | Mobile sticky add-to-cart after the hero exits view |
+| `lp-footer` (+ `footer-group.json`) | Footer |
 
-1. In the **Hero** section add one **Ad angle** block per ad concept: give it a key (`tired`, `sensitive`, `value`…), a headline, subheadline, offer chip, and optionally the bundle to preselect.
-2. Point the ad's URL at the page with the same key:
-   `https://yourstore.com/products/dewlight?angle=tired&utm_source=meta&utm_medium=paid&utm_campaign=spring&utm_content=tired`
-   (`?angle=` wins; if absent, `utm_content` is used. Unknown/missing key → default copy.)
-3. `lp.js` swaps headline, subheadline, and chip **before first paint** (inline JSON read at parse time, no layout shift) and stores the angle in the cart attributes so you can report revenue per angle.
+**Templates:** `product.landing.json` (primary), `page.landing-serum.json` (page + product picker), plus standalone `product.json` / `page.json` / `index.json` so the theme boots alone.
 
-Live example: `…/?angle=tired`, `?angle=sensitive`, `?angle=value` (value preselects the 3-pack).
+### Ad-angle variants (message match)
 
-## 4. Tracking
+Hero **Ad angle** blocks map a key → headline / subheadline / offer chip / optional bundle preselect.
+
+| Key | Intent |
+| --- | --- |
+| `tired` | Morning glow / busy routine |
+| `sensitive` | Gentle, fragrance-free |
+| `value` | Stock-up; preselects the 3-pack |
+
+URL: `…/products/dewlight?angle=tired&utm_source=meta&utm_medium=paid&utm_campaign=…&utm_content=tired`  
+`?angle=` wins; if absent, `utm_content` is used. Unknown / missing → default copy. `lp.js` swaps copy from inline JSON at parse time (no layout shift) and stores the angle on cart attributes for revenue-by-angle reporting.
+
+### Tracking hooks
 
 `snippets/tracking.liquid` exposes `window.LPTrack`:
 
 | Event | When | GA4 | Meta |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `view_item` | page load | `view_item` | `ViewContent` |
 | `add_to_cart` | after `/cart/add.js` succeeds | `add_to_cart` | `AddToCart` |
-| `begin_checkout` | right before redirecting to checkout | `begin_checkout` | `InitiateCheckout` |
+| `begin_checkout` | before checkout redirect | `begin_checkout` | `InitiateCheckout` |
 
-* Every event gets a fresh `event_id` which is pushed to `dataLayer`, sent to GA4 as a parameter and to Meta as `{eventID}`. A server-side (CAPI) call for the same action must send the **same** `event_id` + `event_name` so Meta de-duplicates.
-* UTM params and click IDs (`utm_*`, `fbclid`, `gclid`, `ttclid`) are kept in `localStorage` (last paid touch) and written to **cart attributes** with `/cart/update.js`, together with `landing_angle`, `begin_checkout_event_id`, `_fbp`, `_fbc`. They show up on the order as "Additional details" / `note_attributes` and are available to Flow, webhooks, and server-side tooling.
-* **Debug mode** (theme setting, default on): each event is logged as `[LP track] …` in the browser console and nothing is sent unless a Pixel/GA4 ID is set.
-* **Server-side CAPI is not included** (it needs your Pixel ID + access token on a server). Options: Shopify's Facebook & Instagram channel with "Maximum" data sharing; Stape / server-side GTM; or a small webhook on `orders/create` that reads the cart attributes above and posts to Meta's Conversions API. **Avoid double counting:** if the Shopify channel already installs the pixel, leave the Pixel ID field empty and only use this snippet for UTM capture and the GA4 side, or turn the channel's browser events off.
-* `item_id` is the variant ID. If your Meta catalog uses a different ID format, adjust it in `sections/lp-hero.liquid` (`data-lp-product` JSON).
+- Fresh `event_id` per event → `dataLayer`, GA4 param, Meta `{eventID}` (same ID required on CAPI for de-dupe).
+- Last-touch UTMs + click IDs (`utm_*`, `fbclid`, `gclid`, `ttclid`) in `localStorage`, written to **cart attributes** with `/cart/update.js` along with `landing_angle`, `begin_checkout_event_id`, `_fbp`, `_fbc`.
+- Debug mode (theme setting, default on): console `[LP track]` only unless Pixel / GA4 IDs are set.
+- **Server-side CAPI is not included** (needs a Pixel access token on a server). Prefer Shopify’s Facebook & Instagram channel “Maximum” sharing, server-side GTM / Stape, or an `orders/create` webhook — and avoid double-firing browser pixels.
 
-## 5. A/B testing
+---
 
-* **Shopify-native / Intelligems:** duplicate `product.landing` as `product.landing-b`, change the hero angle or bundle order, and split traffic between the templates (Intelligems template tests work on alternate templates; Shopify's native tests work on theme/template).
-* **No tool:** run two ad sets with different `?angle=` keys; compare revenue by `landing_angle` from the order attributes.
-* Keep each test to one variable (headline, offer, or default bundle) and let it reach a meaningful sample before calling a winner.
+## Architecture
 
-## 6. Bundle prices at checkout
+```
+preview/          Static build deployed to Vercel (inline critical CSS, WebP, self-hosted fonts)
+theme/            Shopify OS 2.0 theme (layout, config, sections, snippets, templates, assets)
+shared/           Single CSS source (lp.css), index.template.html, build_preview.py
+src-img/          Source photos (AI-generated); optimized WebP lives in preview/img/
+screenshots-v2/   Desktop + mobile fold / full captures of the live preview
+reports/          Lighthouse mobile JSON + HTML
+scripts/          theme-check runner used by CI
+```
 
-The selector's discount is **display only**. Make checkout match by creating an automatic discount (Buy X, get Y% off) in Shopify admin, or add a discount code on the bundle block (the button sends buyers to `/discount/CODE?redirect=/checkout`).
+**Design system:** warm cream / clay palette; Fraunces (display) + Figtree (body), self-hosted variable woff2, `font-display: swap`, preload. One button, one card style, one radius scale. Hover micro-interactions and a once-on-load hero entrance. Edit `shared/lp.css` or `shared/index.template.html`, then rebuild the preview and copy CSS into the theme:
 
-## 7. Performance notes
+```bash
+python3 shared/build_preview.py
+cp shared/lp.css theme/assets/lp.css
+```
 
-* Preview: inline critical CSS (~14 KB), ~3 KB inline script, no libraries, no third-party requests; WebP photos with `srcset`/`sizes`, explicit width/height (CLS ~0), hero preloaded with `fetchpriority="high"`, other photos lazy; two preloaded self-hosted woff2 fonts (about 57 KB).
-* Theme: one CSS file and one deferred JS file; hero image uses Shopify's `image_tag` with `srcset` and `fetchpriority="high"`, other images lazy; fonts preloaded with `preload_tag`; third-party scripts load only if an ID is set.
+---
 
-## 8. Lighthouse (mobile, simulated Slow 4G + 4x CPU)
+## How to run the preview build
 
-Live preview, 3 runs: Performance 100 / 100 / 99, Accessibility 100, Best Practices 100, CLS 0, TBT 0 ms, LCP 1.4 to 1.5 s. SEO shows 63 on `*.vercel.app` only because Vercel sends `X-Robots-Tag: noindex` there (wanted for a fictional demo); it is 100 locally. Reports are in `reports/`.
+```bash
+# from repo root
+python3 shared/build_preview.py
+# → writes preview/index.html (CSS inlined, <picture> blocks expanded)
 
-## 9. Checks run
+# optional local static server
+npx --yes serve preview
+```
 
-* `@shopify/theme-check-node` (recommended config): 0 offenses. All section schemas and JSON templates parse.
-* taste-skill `copy-lint`: 0 FAIL on the preview.
-* Not yet run on a real Shopify store: the cart AJAX calls (`/cart/add.js`, `/cart/update.js`, `/cart/clear.js`) and the Liquid rendering need a dev store to test end-to-end.
+The live Vercel deployment serves `preview/` (see `preview/vercel.json`).
+
+---
+
+## How to install into a Shopify theme
+
+You need a free [Shopify development store](https://partners.shopify.com).
+
+### Option A — stand-alone theme (fastest)
+
+```bash
+npm i -g @shopify/cli
+cd theme
+shopify theme dev --store YOUR-STORE.myshopify.com
+# or: shopify theme push --unpublished --store YOUR-STORE.myshopify.com
+```
+
+Or zip `theme/` and upload via Online Store → Themes → Add theme → Upload zip.
+
+### Option B — drop the landing kit into an existing theme (e.g. Dawn)
+
+Copy into the target theme:
+
+- `sections/lp-*.liquid`
+- `sections/header-group.json` / `footer-group.json` (skip if you keep your header/footer)
+- `snippets/tracking.liquid`, `snippets/icon.liquid`
+- `assets/lp.css`, `assets/lp.js`, font woff2 files
+- `templates/product.landing.json`, `templates/page.landing-serum.json`
+- “Tracking” + “Landing page style” groups from `config/settings_schema.json`
+
+In `layout/theme.liquid` `<head>`: `{% render 'tracking' %}` and `{{ 'lp.css' | asset_url | stylesheet_tag }}`. Before `</body>`: `<script src="{{ 'lp.js' | asset_url }}" defer></script>`.
+
+### Wire-up steps
+
+1. Create a product (e.g. handle `dewlight-daily-serum`) with image + price.
+2. Product → Theme template → **product.landing** → Save.
+3. Customize theme → edit every block (headline, offers, FAQ…).
+4. Theme settings → **Tracking**: Meta Pixel ID + GA4 ID (leave empty while testing). Keep **Debug mode** on until launch.
+5. Optional: Pages → template `page.landing-serum` if you prefer a page URL.
+
+**Checkout discounts:** the offer selector’s % off is **display only**. Match it with an automatic discount or a discount code on the bundle block (`/discount/CODE?redirect=/checkout`).
+
+---
+
+## Performance
+
+**Method (this run):** Lighthouse CLI **12.4.0**, mobile form factor, simulated Slow 4G + CPU throttling (`--throttling-method=simulate`), headless Chrome, against the live preview URL on **2026-12-03**. Report: [`reports/lighthouse-mobile-this-run.report.json`](reports/lighthouse-mobile-this-run.report.json) (+ HTML sibling).
+
+| Category | Score |
+| --- | --- |
+| Performance | **100** |
+| Accessibility | **100** |
+| Best Practices | **100** |
+| SEO | **63** |
+
+| Metric | Value |
+| --- | --- |
+| First Contentful Paint | 0.9 s |
+| Largest Contentful Paint | 1.4 s |
+| Total Blocking Time | 0 ms |
+| Cumulative Layout Shift | 0 |
+| Speed Index | 0.9 s |
+| Time to Interactive | 1.4 s |
+
+SEO 63 on `*.vercel.app` is expected: Vercel sends `X-Robots-Tag: noindex` on this demo host (intentional for a fictional brand).
+
+**Earlier same-day mobile runs** (also live URL, simulated mobile; [`reports/lighthouse-v2-mobile-run*.report.json`](reports/), fetchTime ~2026-12-03T03:56–03:57Z): Performance **100 / 100 / 99**, Accessibility 100, Best Practices 100, SEO 63; LCP 1.4–1.5 s; TBT 0 ms; CLS 0.
+
+**Preview build tactics:** ~14 KB inline critical CSS, ~3 KB inline script, no libraries / no third-party requests by default; WebP `srcset`/`sizes` with explicit width/height; hero `fetchpriority="high"`; other images lazy; two preloaded self-hosted woff2 (~57 KB). Theme: one CSS + one deferred JS; Shopify `image_tag` srcset; fonts via `preload_tag`; third-party scripts only when IDs are set.
+
+---
+
+## Limitations
+
+- **Not tested on a real Shopify store.** Preview proves design and front-end behavior; Liquid, `/cart/add.js`, `/cart/update.js`, and checkout need a development store.
+- Bundle discount UI is display-only until you configure Shopify discounts.
+- Meta Conversions API is not implemented server-side.
+- Press logos / review counts are fictional — replace before any real campaign.
+- Stand-alone theme is a landing kit, not a full catalog theme (collections, search, account, etc. are minimal).
+
+---
+
+## Next steps
+
+1. Push `theme/` to a development store and walk the full add-to-cart → checkout path.
+2. Wire real product media, prices, and legal copy; turn debug tracking off for launch.
+3. Add CAPI (or Maximum data sharing) using the cart-attribute `event_id`s.
+4. Run a controlled angle test: two ad sets, different `?angle=` keys, compare `landing_angle` on orders.
+5. Optional A/B: duplicate `product.landing` as `product.landing-b` and split traffic (Intelligems / native template tests).
+
+---
+
+## Local checks & CI
+
+```bash
+npm ci
+npm run theme-check      # @shopify/theme-check-node + .theme-check.yml → 0 offenses
+npm run build:preview    # regenerates preview/index.html
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) runs the same theme check and preview build on push / pull request.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
